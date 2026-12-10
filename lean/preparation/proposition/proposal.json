@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\geq 1$ be an integer and let $M=(m_{r,c})$ be an $n\\times 2$ array with entries in $\\{0,1\\}$.",
+      "id": "binary-matrix",
+      "lean_fragment": "abbrev EtienneA183409.Matrix (n : ℕ) := Fin n → Fin 2 → Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its row words are weakly increasing in lexicographic order $00<01<10<11$.",
+      "id": "row-order",
+      "lean_fragment": "Monotone (fun i => EtienneA183409.rank (M i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its first column word is lexicographically less than or equal to its second, reading from top to bottom with $0<1$.",
+      "id": "column-order",
+      "lean_fragment": "def EtienneA183409.ColumnsLE {n : ℕ} (M : EtienneA183409.Matrix n) : Prop :=\n  (∀ i, M i 0 = M i 1) ∨\n    ∃ i, M i 0 = false ∧ M i 1 = true ∧ ∀ k, k < i → M k 0 = M k 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all integers $1\\leq i\\leq n$ and $1\\leq j\\leq 2$, the top-left rectangle satisfies\n$$\n2\\sum_{r=1}^{i}\\sum_{c=1}^{j}m_{r,c}\\leq ij.\n$$",
+      "id": "prefix-bound",
+      "lean_fragment": "def EtienneA183409.cell {n : ℕ} (M : EtienneA183409.Matrix n) (r c : ℕ) : ℕ :=\n  if hr : r < n then if hc : c < 2 then (M ⟨r, hr⟩ ⟨c, hc⟩).toNat else 0 else 0\n\n/-- Number of ones in the literal top-left i by j rectangle. -/\ndef EtienneA183409.ones {n : ℕ} (M : EtienneA183409.Matrix n) (i j : ℕ) : ℕ :=\n  ∑ r ∈ range i, ∑ c ∈ range j, EtienneA183409.cell M r c\n\n/-- Every nonempty in-bounds rectangle prefix has at most half ones. -/\ndef EtienneA183409.PrefixBound {n : ℕ} (M : EtienneA183409.Matrix n) : Prop :=\n  ∀ i, 1 ≤ i → i ≤ n → ∀ j, 1 ≤ j → j ≤ 2 → 2 * EtienneA183409.ones M i j ≤ i * j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the number of admissible $n\\times 2$ binary arrays defined in the assumptions.",
+      "id": "sequence-cardinality",
+      "lean_fragment": "def EtienneA183409.Admissible {n : ℕ} (M : EtienneA183409.Matrix n) : Prop :=\n  Monotone (fun i => EtienneA183409.rank (M i)) ∧ EtienneA183409.ColumnsLE M ∧ EtienneA183409.PrefixBound M\n\n/-- The literal admissible-matrix subtype. -/\nabbrev EtienneA183409.Arrays (n : ℕ) :=\n  {M : EtienneA183409.Matrix n // EtienneA183409.Admissible M}\n\n/-- The sequence is defined by its literal matrix subtype, independently of any formula. -/\nnoncomputable def EtienneA183409.a (n : ℕ) : ℕ := Nat.card (EtienneA183409.Arrays n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Etienne conjectured that, for every positive integer $n$,",
+      "id": "height-quantifier",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\frac{2n^3+11n^2+31n+27+(n^2+n+5)(-1)^n}{32}.\n$$\nProve this identity. Equivalently, prove the integral identity obtained by multiplying both sides by $32$.",
+      "id": "closed-form",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 1 ≤ n →\n  32 * (EtienneA183409.a n : ℤ) = 2 * (n : ℤ) ^ 3 + 11 * (n : ℤ) ^ 2 + 31 * n + 27 +\n    ((n : ℤ) ^ 2 + n + 5) * (-1 : ℤ) ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8fef54d96028ed29573232b04cab53fb78e63dcb",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture evaluates the cardinality at every positive height by a parity-dependent cubic expression. The frozen proposition states the same formula as an integer identity after clearing the denominator.",
+      "credit": "R. H. Hardin authored OEIS A183409 in 2011. Luce Etienne proposed the closed formula on 18 November 2014. The full formal proof is credited to TrureTuring at the pinned EtiennePrefixCount.result declaration.",
+      "motivation": "The OEIS sequence counts width-two binary matrices subject to two weak lexicographic orders and a density bound on every top-left rectangle.",
+      "statement": "Let $a(n)$ be the number of admissible $n\\times 2$ binary arrays defined in the assumptions. Etienne conjectured that, for every positive integer $n$,\n$$\na(n)=\\frac{2n^3+11n^2+31n+27+(n^2+n+5)(-1)^n}{32}.\n$$\nProve this identity. Equivalently, prove the integral identity obtained by multiplying both sides by $32$.",
+      "title": "Etienne's OEIS A183409 conjecture on sorted width-two binary arrays"
+    },
+    "zh": {
+      "contribution": "猜想给出对每个正整数高度都成立的计数公式，其中的符号因子取决于高度的奇偶性。冻结命题将分母 32 清去，得到等价的整数恒等式。",
+      "credit": "R. H. Hardin 于 2011 年建立 OEIS A183409。Luce Etienne 于 2014 年 11 月 18 日提出闭式猜想。完整形式化解答归于 TrureTuring 的固定声明 EtiennePrefixCount.result。",
+      "motivation": "OEIS A183409 统计恰有两列的二元矩阵。行字和列字分别按非严格字典序排列，每个左上矩形中的一都不得超过其面积的一半。",
+      "statement": "令 $a(n)$ 表示满足假设中各项条件的 $n\\times 2$ 二元矩阵数。Etienne 猜想，对每个正整数 $n$，都有\n$$\na(n)=\\frac{2n^3+11n^2+31n+27+(n^2+n+5)(-1)^n}{32}.\n$$\n证明此恒等式。等价地，证明等式两边乘以 $32$ 所得到的整数恒等式。",
+      "title": "Etienne 的 OEIS A183409 猜想（宽度为二的有序二元矩阵计数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121936-4317-etienne-a183409-sorted-width-two-prefix-count",
+  "review_scope": {
+    "boundary_cases": "The prefixes include the first and last allowed heights and both widths. Odd rectangle area rounds the count bound down, and equal row or column words are admissible. The initial height is one.",
+    "correspondence": {
+      "conclusion": "The count multiplied by 32 is the sum of the displayed cubic part and the parity factor times the displayed quadratic part, evaluated in the integers.",
+      "correspondence": "The source’s one-based entries correspond to the same cells in the target’s zero-based finite ranges. Multiplication by two gives the prefix inequality, and multiplication by 32 gives the signed integer conclusion.",
+      "definitions": "Each array is a function from labeled row and column indices to bits. The admissible subtype imposes weak lexicographic row and column order and a bound on the number of ones in every top-left rectangle.",
+      "hypotheses": "Height ranges through the positive integers, width is two, and the inclusive prefix bounds cover heights from one to n and widths one and two. Equal rows and equal columns are permitted.",
+      "reviewer": "site-review-ouHXrbzoOIO49WUkfMyXu0I12ZYhgVmJnHMsX7gScG4",
+      "scope": "This target covers Etienne’s closed formula for the fixed second column of the parent table A183413, at every positive height. The empirical recurrence and generating function are related descriptions of this same sequence.",
+      "source_statement": "OEIS A183409 NAME defines the sequence. OFFSET specifies the initial index as one, EXAMPLE clarifies the word order, and FORMULA item 2 states Etienne’s 2014 conjecture."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the matrix type, orders, prefix sums and cardinality within the file. The proposed proof is a separate reference to the pinned TrureTuring declaration.",
+    "domains": "The theorem quantifies n over naturals with n at least one. Matrices use Fin n and Fin 2 with Boolean entries, cardinality is natural, and the final equality uses integers.",
+    "nonvacuity": "The all-zero array is admissible at every positive height. At height one the literal admissible matrices are 00 and 01, which give the recorded first term.",
+    "preparer": "site-publication-8fef54d96028ed29573232b04cab53fb78e63dcb",
+    "reviewer": "site-review-ouHXrbzoOIO49WUkfMyXu0I12ZYhgVmJnHMsX7gScG4",
+    "source_sha256": "ea952600868a32f1fb45066c6027be7a0dd52df0fd1bbf72aab253b418be6dd7",
+    "target_digest": "fa48fb6afa8ddfc9de263e18e07b3584179cb0a5439435ef25da118abfd2d7c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luce Etienne"
+    ],
+    "locator": "OEIS A183409, FORMULA, second entry, attributed to Luce ETIENNE on 18 November 2014. The array definition is in NAME, the positive index range in OFFSET (1,1), and the row and column order in EXAMPLE (4 X 2 arrays).",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined A183409 in 2011. Luce Etienne conjectured the closed formula on 18 November 2014. TrureTuring provides a full formal proof for the literal labeled width-two matrix count at every positive height in D5.S3.Combinatorics.PermutationArrays.EtiennePrefixCount.result (fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4).",
+    "revision": "8fef54d96028ed29573232b04cab53fb78e63dcb",
+    "sha256": "ea952600868a32f1fb45066c6027be7a0dd52df0fd1bbf72aab253b418be6dd7"
+  },
+  "source_digest": "ea952600868a32f1fb45066c6027be7a0dd52df0fd1bbf72aab253b418be6dd7",
+  "sources": {
+    "README.md": {
+      "sha256": "ea952600868a32f1fb45066c6027be7a0dd52df0fd1bbf72aab253b418be6dd7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- Actual labeled binary matrices; there is no quotient by row or column permutations. -/\nabbrev EtienneA183409.Matrix (n : ℕ) := Fin n → Fin 2 → Bool\n\n/-- The increasing lexicographic row ranks are exactly 00,01,10,11. -/\ndef EtienneA183409.rank (r : Fin 2 → Bool) : ℕ := 2 * (r 0).toNat + (r 1).toNat\n\n/-- Column words are compared at their first unequal entry, with false before true. -/\ndef EtienneA183409.ColumnsLE {n : ℕ} (M : EtienneA183409.Matrix n) : Prop :=\n  (∀ i, M i 0 = M i 1) ∨\n    ∃ i, M i 0 = false ∧ M i 1 = true ∧ ∀ k, k < i → M k 0 = M k 1\n\n/-- Zero extension is used only to write finite rectangle sums with natural endpoints. -/\ndef EtienneA183409.cell {n : ℕ} (M : EtienneA183409.Matrix n) (r c : ℕ) : ℕ :=\n  if hr : r < n then if hc : c < 2 then (M ⟨r, hr⟩ ⟨c, hc⟩).toNat else 0 else 0\n\n/-- Number of ones in the literal top-left i by j rectangle. -/\ndef EtienneA183409.ones {n : ℕ} (M : EtienneA183409.Matrix n) (i j : ℕ) : ℕ :=\n  ∑ r ∈ range i, ∑ c ∈ range j, EtienneA183409.cell M r c\n\n/-- Every nonempty in-bounds rectangle prefix has at most half ones. -/\ndef EtienneA183409.PrefixBound {n : ℕ} (M : EtienneA183409.Matrix n) : Prop :=\n  ∀ i, 1 ≤ i → i ≤ n → ∀ j, 1 ≤ j → j ≤ 2 → 2 * EtienneA183409.ones M i j ≤ i * j\n\n/-- Both lexicographic constraints and all rectangle-prefix constraints on actual matrices. -/\ndef EtienneA183409.Admissible {n : ℕ} (M : EtienneA183409.Matrix n) : Prop :=\n  Monotone (fun i => EtienneA183409.rank (M i)) ∧ EtienneA183409.ColumnsLE M ∧ EtienneA183409.PrefixBound M\n\n/-- The literal admissible-matrix subtype. -/\nabbrev EtienneA183409.Arrays (n : ℕ) :=\n  {M : EtienneA183409.Matrix n // EtienneA183409.Admissible M}\n\n/-- The sequence is defined by its literal matrix subtype, independently of any formula. -/\nnoncomputable def EtienneA183409.a (n : ℕ) : ℕ := Nat.card (EtienneA183409.Arrays n)\n\n/-- The complete integer form of Etienne's conjecture, for every original positive height. -/\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 1 ≤ n →\n  32 * (EtienneA183409.a n : ℤ) = 2 * (n : ℤ) ^ 3 + 11 * (n : ℤ) ^ 2 + 31 * n + 27 +\n    ((n : ℤ) ^ 2 + n + 5) * (-1 : ℤ) ^ n\n",
+    "state": "preparing",
+    "target_digest": "fa48fb6afa8ddfc9de263e18e07b3584179cb0a5439435ef25da118abfd2d7c7"
+  },
+  "target_id": "proposition"
+}
