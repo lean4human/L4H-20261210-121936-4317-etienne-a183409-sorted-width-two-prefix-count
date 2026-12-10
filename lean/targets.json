@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121936-4317-etienne-a183409-sorted-width-two-prefix-count",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the number of admissible $n\\times 2$ binary arrays defined in the assumptions. Etienne conjectured that, for every positive integer $n$,\n$$\na(n)=\\frac{2n^3+11n^2+31n+27+(n^2+n+5)(-1)^n}{32}.\n$$\nProve this identity. Equivalently, prove the integral identity obtained by multiplying both sides by $32$.",
+          "title": "Etienne's OEIS A183409 conjecture on sorted width-two binary arrays",
+          "value": "The conjecture gives a uniform parity-dependent cubic expression for the count of sorted binary arrays satisfying all rectangle-prefix bounds. It determines every term of A183409 from the literal array definition."
+        },
+        "zh": {
+          "statement": "令 $a(n)$ 表示满足假设中各项条件的 $n\\times 2$ 二元矩阵数。Etienne 猜想，对每个正整数 $n$，都有\n$$\na(n)=\\frac{2n^3+11n^2+31n+27+(n^2+n+5)(-1)^n}{32}.\n$$\n证明此恒等式。等价地，证明等式两边乘以 $32$ 所得到的整数恒等式。",
+          "title": "Etienne 的 OEIS A183409 猜想（宽度为二的有序二元矩阵计数）",
+          "value": "该猜想给出依赖高度奇偶性的统一三次多项式表达式，用以计算满足全部矩形前缀约束的有序二元矩阵数，并由实际矩阵定义确定 A183409 的每一项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luce Etienne"
+        ],
+        "locator": "OEIS A183409, FORMULA, second entry, attributed to Luce ETIENNE on 18 November 2014. The array definition is in NAME, the positive index range in OFFSET (1,1), and the row and column order in EXAMPLE (4 X 2 arrays).",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin defined A183409 in 2011. Luce Etienne conjectured the closed formula on 18 November 2014. TrureTuring provides a full formal proof for the literal labeled width-two matrix count at every positive height in D5.S3.Combinatorics.PermutationArrays.EtiennePrefixCount.result (fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4).",
+        "revision": "8fef54d96028ed29573232b04cab53fb78e63dcb",
+        "sha256": "ea952600868a32f1fb45066c6027be7a0dd52df0fd1bbf72aab253b418be6dd7"
+      },
+      "state": "preparing",
+      "target_digest": "fa48fb6afa8ddfc9de263e18e07b3584179cb0a5439435ef25da118abfd2d7c7"
+    }
+  }
 }
