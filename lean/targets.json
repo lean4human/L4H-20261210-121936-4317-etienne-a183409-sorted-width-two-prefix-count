@@ -24,6 +24,30 @@
           "value": "该猜想给出依赖高度奇偶性的统一三次多项式表达式，用以计算满足全部矩形前缀约束的有序二元矩阵数，并由实际矩阵定义确定 A183409 的每一项。"
         }
       },
+      "review": {
+        "boundary_cases": "The prefixes include the first and last allowed heights and both widths. Odd rectangle area rounds the count bound down, and equal row or column words are admissible. The initial height is one.",
+        "correspondence": {
+          "conclusion": "The count multiplied by 32 is the sum of the displayed cubic part and the parity factor times the displayed quadratic part, evaluated in the integers.",
+          "correspondence": "The source’s one-based entries correspond to the same cells in the target’s zero-based finite ranges. Multiplication by two gives the prefix inequality, and multiplication by 32 gives the signed integer conclusion.",
+          "definitions": "Each array is a function from labeled row and column indices to bits. The admissible subtype imposes weak lexicographic row and column order and a bound on the number of ones in every top-left rectangle.",
+          "hypotheses": "Height ranges through the positive integers, width is two, and the inclusive prefix bounds cover heights from one to n and widths one and two. Equal rows and equal columns are permitted.",
+          "reviewer": "site-review-ouHXrbzoOIO49WUkfMyXu0I12ZYhgVmJnHMsX7gScG4",
+          "scope": "This target covers Etienne’s closed formula for the fixed second column of the parent table A183413, at every positive height. The empirical recurrence and generating function are related descriptions of this same sequence.",
+          "source_statement": "OEIS A183409 NAME defines the sequence. OFFSET specifies the initial index as one, EXAMPLE clarifies the word order, and FORMULA item 2 states Etienne’s 2014 conjecture."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the matrix type, orders, prefix sums and cardinality within the file. The proposed proof is a separate reference to the pinned TrureTuring declaration.",
+        "domains": "The theorem quantifies n over naturals with n at least one. Matrices use Fin n and Fin 2 with Boolean entries, cardinality is natural, and the final equality uses integers.",
+        "evidence": {
+          "audit_sha256": "e9c5496fc9f8cc70ef9e59602c7c97eab83cb0cfe79e60ba4dcdfa585c58bbc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77595cfd088cd775fc1301de3dbed8b2637dec44e82f85c7753501e780ee3091"
+        },
+        "nonvacuity": "The all-zero array is admissible at every positive height. At height one the literal admissible matrices are 00 and 01, which give the recorded first term.",
+        "preparer": "site-publication-8fef54d96028ed29573232b04cab53fb78e63dcb",
+        "reviewer": "site-review-ouHXrbzoOIO49WUkfMyXu0I12ZYhgVmJnHMsX7gScG4",
+        "source_sha256": "ea952600868a32f1fb45066c6027be7a0dd52df0fd1bbf72aab253b418be6dd7",
+        "target_digest": "fa48fb6afa8ddfc9de263e18e07b3584179cb0a5439435ef25da118abfd2d7c7"
+      },
       "source": {
         "authors": [
           "Luce Etienne"
@@ -34,7 +58,7 @@
         "revision": "8fef54d96028ed29573232b04cab53fb78e63dcb",
         "sha256": "ea952600868a32f1fb45066c6027be7a0dd52df0fd1bbf72aab253b418be6dd7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa48fb6afa8ddfc9de263e18e07b3584179cb0a5439435ef25da118abfd2d7c7"
     }
   }
