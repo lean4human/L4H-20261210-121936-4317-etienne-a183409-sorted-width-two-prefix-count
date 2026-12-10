@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one the type still has exactly two Boolean positions. The outer theorem excludes height zero.",
+      "clause": "binary-matrix",
+      "conclusion": "The ambient objects record the bit in each labeled position, as required for the array count.",
+      "definitions": "The binary entries zero and one correspond to false and true in the Boolean codomain.",
+      "dependencies": "The matrix type uses finite index types and Bool. The later admissibility predicate applies to these functions.",
+      "hypotheses": "The stated integer height is positive, so any permitted height has a natural number index.",
+      "nonvacuity": "Setting each Boolean entry to false gives a matrix for every permitted positive height.",
+      "quantifiers": "Each matrix has one value at every pair of indices among n rows and two columns.",
+      "scope_and_credit": "Hardin gave the binary width-two sequence in A183409 NAME. Etienne proposed the formula for that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal adjacent rows satisfy the weak inequality, and at height one only a reflexive comparison is needed.",
+      "clause": "row-order",
+      "conclusion": "The rank inequality implements exactly lexicographic nondecreasing order of the complete row words.",
+      "definitions": "The rank twice the first bit plus the second takes values 0, 1, 2, 3 on 00, 01, 10, 11 in that order.",
+      "dependencies": "The row conjunct uses the Boolean-to-natural coercion in rank and the ordinary index order on Fin n.",
+      "hypotheses": "The original order is weak, so equal row words are admissible at different positions.",
+      "nonvacuity": "The all-zero matrix has rank zero at every row, which satisfies the row hypothesis for every positive height.",
+      "quantifiers": "Monotonicity compares the rank of the row at each earlier index with the rank at each later index.",
+      "scope_and_credit": "The OEIS EXAMPLE includes 00,01,10,11 and repeated 01 and 10 rows, which fix the interpretation of Hardin’s NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal columns satisfy the first disjunct. At height one a strict comparison has an empty earlier-row condition.",
+      "clause": "column-order",
+      "conclusion": "The disjunction expresses the first column word being lexicographically at most the second column word.",
+      "definitions": "ColumnsLE either identifies the two complete columns or requires the left and right bits to be false and true at their first difference.",
+      "dependencies": "The comparison uses Boolean equality and ordered row indices from the literal matrix type.",
+      "hypotheses": "The row indices run from top to bottom in the order of Fin n, and the underlying digit order is zero before one.",
+      "nonvacuity": "An all-zero matrix satisfies the equality disjunct. The one-row matrix 01 also satisfies the strict disjunct.",
+      "quantifiers": "There is one column comparison. Its strict case picks a row index and requires equality at every smaller row index.",
+      "scope_and_credit": "The OEIS example with columns 0011 and 1100 supports lexicographic order, even though some later left bits exceed right bits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both widths and the bottom row are covered. For odd area an integer count at most half the area is at most its floor.",
+      "clause": "prefix-bound",
+      "conclusion": "The inequality 2 times the sum at most i times j is equivalent to the OEIS upper bound of half the rectangle area.",
+      "definitions": "The two range sums add the Boolean entries converted to zero or one, using zero-based positions that translate the displayed one-based subscripts.",
+      "dependencies": "The bound depends on the finite range sums, Boolean-to-natural conversion, and natural multiplication and order.",
+      "hypotheses": "The four inclusive bounds ensure both summation indices lie in the matrix. The out-of-bounds zero branch of cell is therefore unused.",
+      "nonvacuity": "All positive prefixes of the zero matrix have zero ones and nonnegative area.",
+      "quantifiers": "Universal quantifiers range over each positive height i up to n and each positive width j up to two.",
+      "scope_and_credit": "This is the top-left rectangle condition in Hardin’s NAME for the fixed width-two sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one, the first cell must be zero, and the two possibilities 00 and 01 both satisfy all conditions.",
+      "clause": "sequence-cardinality",
+      "conclusion": "Nat.card gives the number of admissible arrays, as required for the OEIS sequence defined by counting arrays.",
+      "definitions": "The counted subtype consists of literal matrices satisfying the conjunction of row order, column order and prefix bounds.",
+      "dependencies": "Cardinality here depends on a finite subtype of Boolean functions. The formula does not occur in the definition of a.",
+      "hypotheses": "Every counted element satisfies all three conditions at the same height. Its underlying matrix retains the position of every bit.",
+      "nonvacuity": "The ambient type is finite. The all-zero matrix belongs to the subtype at every positive height.",
+      "quantifiers": "The sequence assigns a cardinality at each height, with the identity later quantified over every positive height.",
+      "scope_and_credit": "Hardin defined the counted sequence in NAME and listed its initial terms. Etienne’s contribution is the proposed evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height one is in scope and height zero lies outside the original sequence domain.",
+      "clause": "height-quantifier",
+      "conclusion": "One equality must hold at every allowed height, including even and odd heights.",
+      "definitions": "The variable n is the row count of the same width-two binary matrices used to define a.",
+      "dependencies": "The natural number height coerces to an integer in arithmetic expressions, while the exponent keeps its natural index.",
+      "hypotheses": "The lower bound comes from the OEIS first offset. The conjecture places no upper bound on the height.",
+      "nonvacuity": "There are infinitely many eligible heights, and an admissible matrix exists at each one.",
+      "quantifiers": "The universal quantifier with the implication 1 ≤ n ranges over precisely the positive integers.",
+      "scope_and_credit": "This is the range of Etienne’s all-positive-height formula in A183409 FORMULA item 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The signed term is subtracted at odd heights and added at even heights. The n=1 instance gives the initial count two.",
+      "clause": "closed-form",
+      "conclusion": "Multiplying the displayed fraction by its nonzero denominator gives exactly the Lean equation, with the sign factor multiplying the whole quadratic.",
+      "definitions": "The left-hand side is 32 times the literal matrix cardinality cast to integers. The sign factor has integer base minus one.",
+      "dependencies": "The signed equality uses integer arithmetic and natural powers. Its cardinality is defined from the original admissibility predicates.",
+      "hypotheses": "After the positive height restriction, the identity uses the defined cardinality without an additional premise.",
+      "nonvacuity": "The n=1 instance compares a literal count of two matrices with numerator 64 in the closed formula.",
+      "quantifiers": "The equality is asserted at each natural height satisfying the premise 1 ≤ n.",
+      "scope_and_credit": "Luce Etienne proposed this identity on 18 November 2014. The pinned TrureTuring result is credited for the full formal proof in the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77595cfd088cd775fc1301de3dbed8b2637dec44e82f85c7753501e780ee3091",
+  "repository": "lean4human/L4H-20261210-121936-4317-etienne-a183409-sorted-width-two-prefix-count",
+  "reviewer_operation": "site-review-ouHXrbzoOIO49WUkfMyXu0I12ZYhgVmJnHMsX7gScG4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states both the counted-array definition and the complete closed formula specified by OEIS A183409 NAME, OFFSET, EXAMPLE and FORMULA item 2. The seven anchored obligations cover literal binary entries and width, both weak orders, every permitted rectangle prefix, cardinality, the positive height quantifier, and the signed equality after clearing the denominator. The separate empirical descriptions and A183413 cross-reference are outside the statement attributed to Etienne. The frozen Lean contains each part of the same statement.",
+  "source_digest": "ea952600868a32f1fb45066c6027be7a0dd52df0fd1bbf72aab253b418be6dd7",
+  "target_id": "proposition"
+}
